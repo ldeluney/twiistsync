@@ -1,0 +1,14 @@
+  twiistsync:
+    image: twiistsync:local
+    container_name: twiistsync
+    restart: unless-stopped
+    depends_on:
+      - nightscout   # rename to match your Nightscout service name
+    volumes:
+      - ./twiistsync/config.json:/config/config.json:ro
+      - twiistsync-state:/state/twiistsync
+    environment:
+      - TZ=America/Chicago
+
+volumes:
+  twiistsync-state:
