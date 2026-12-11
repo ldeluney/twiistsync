@@ -1,0 +1,7 @@
+target/
+.git/
+.gitignore
+config.json
+config.*.json
+*.json.bak
+twiist-package.json
